@@ -1,69 +1,61 @@
+
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
-
-
 
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
-const config = ({
+
+export default defineConfig({
   testDir: './tests',
+
   retries: 1,
   timeout: 31000,
-  expect:
-  {
+
+  expect: {
     timeout: 10000,
   },
+
   reporter: 'html',
-  projects:
-  [ 
+
+  use: {
+    // Headless in GitHub Actions, headed locally
+    headless: process.env.CI ? true : false,
+
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure',
+  },
+
+  projects: [
     {
       name: 'chrome',
       use: {
+        ...devices['Desktop Chrome'],
         browserName: 'chromium',
-        headless: process.env.CI ? true : false,
-        screenshot: 'only-on-failure', // on, off, only-on-failure
-        video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-        trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-  }
+      },
     },
-
-{
+    {
       name: 'firefox',
       use: {
+        ...devices['Desktop Firefox'],
         browserName: 'firefox',
-        headless: process.env.CI ? true : false,
-        screenshot: 'only-on-failure', // on, off, only-on-failure
-        video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-        trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-  }
+      },
     },
-{
+    {
       name: 'edge',
       use: {
+        ...devices['Desktop Chrome'],
         browserName: 'chromium',
         channel: 'msedge',
-        headless: process.env.CI ? true : false,
-        screenshot: 'only-on-failure', // on, off, only-on-failure
-        video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-        trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-  }
+      },
     },
-
     {
       name: 'safari',
       use: {
+        ...devices['Desktop Safari'],
         browserName: 'webkit',
-        headless: process.env.CI ? true : false,
-        screenshot: 'only-on-failure', // on, off, only-on-failure
-        video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-        trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
-  }
-    }
-
-  ]
- 
-  
+      },
+    },
+  ],
 });
-
-module.exports = config
